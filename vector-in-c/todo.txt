@@ -1,0 +1,2 @@
+- When a function fails, it returns silently. -1 is not a viable error-signal because
+  -1 is a valid value for the user.
