@@ -1,1 +1,1 @@
-# Leetcode Practise
+# Leetcode Practice
