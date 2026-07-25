@@ -4,10 +4,7 @@
 int main()
 {
     vector *vec = vec_create(10);
-
-    printf("Populating vector...\n");
-    for (int i = 0; i < 5; i++)
-        vec_setitem(vec, i, i + 1);
+    vec_init(vec, 5, 5);
 
     printf("Vector:\n");
     for (int i = 0; i < vec_getsize(vec); i++)
