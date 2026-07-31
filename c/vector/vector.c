@@ -2,6 +2,7 @@
  * It must be contiguous.
  */
 #include "vector.h"
+#include <stdlib.h>
 
 struct vector
 {
@@ -80,15 +81,28 @@ int vec_popback(vector *vec)
     return val;
 }
 
+void vec_insert(vector *vec, int val, int index)
+{
+    if (out_of_bounds(vec, index))
+        return;
+
+    if (index < vec->size - 1)
+    {
+    }
+}
+
 void vec_resize(vector *vec, int new_size)
 {
     if (new_size > vec->capacity)
     {
-        int *temp = malloc(vec->capacity * new_size * sizeof(int));
-        memcpy(temp, vec, vec->size * sizeof(int));
-
-        free(vec->first);
-        vec->first = temp;
+        // to recover the data in case realloc fails
+        int *temp = vec->first;
+        vec->first = realloc(vec->first, new_size * sizeof(int));
+        if (!vec->first)
+        {
+            vec->first = temp;
+            return;
+        }
     }
 
     vec->size = new_size;
