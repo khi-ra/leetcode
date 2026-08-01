@@ -95,7 +95,7 @@ void vec_resize(vector *vec, int new_size)
 {
     if (new_size > vec->capacity)
     {
-        // to recover the data in case realloc fails
+        // create another reference to the data just in case realloc returns NULL
         int *temp = vec->first;
         vec->first = realloc(vec->first, new_size * sizeof(int));
         if (!vec->first)
