@@ -11,3 +11,4 @@ def twoSum(nums: list[int], target: int) -> list[int | None] | None:
 
 
 print(twoSum([3, 2, 4], 6))
+print("hello")
